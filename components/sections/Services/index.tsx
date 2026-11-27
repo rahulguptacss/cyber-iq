@@ -145,7 +145,7 @@ export default function Services({ data }: { data: ServicesSectionData }) {
   };
 
   return (
-    <section id={data.id} className="relative py-12 sm:py-14 lg:py-16 bg-white overflow-hidden">
+    <section id={data.id} className={`relative py-12 sm:py-14 lg:py-16 ${data.bg_color || 'bg-[#f0f6fb]'} overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

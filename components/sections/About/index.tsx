@@ -6,7 +6,7 @@ import type { AboutSectionData } from '../../types';
 
 export default function About({ data }: { data: AboutSectionData }) {
   return (
-    <section id={data.id} className="relative py-12 sm:py-14 lg:py-16 bg-white overflow-hidden">
+    <section id={data.id} className={`relative py-12 sm:py-14 lg:py-16 ${data.bg_color || 'bg-[#f8fafc]'} overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

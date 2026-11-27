@@ -58,6 +58,7 @@ export interface AboutFeature {
 
 export interface AboutSectionData {
   id: string;
+  bg_color?: string;
   eyebrow: string;
   title_start: string;
   title_highlight: string;
@@ -79,6 +80,7 @@ export interface ServiceItem {
 
 export interface ServicesSectionData {
   id: string;
+  bg_color?: string;
   eyebrow: string;
   title_start: string;
   title_mid: string;
@@ -88,6 +90,7 @@ export interface ServicesSectionData {
 
 export interface WhyChooseUsSectionData {
   id: string;
+  bg_color?: string;
   eyebrow: string;
   title_start: string;
   title_mid: string;
@@ -113,6 +116,7 @@ export interface TestimonialItem {
 
 export interface TestimonialsSectionData {
   id: string;
+  bg_color?: string;
   eyebrow: string;
   title_start: string;
   title_highlight: string;
@@ -128,6 +132,7 @@ export interface FaqItem {
 
 export interface FaqSectionData {
   id: string;
+  bg_color?: string;
   badge: string;
   title_start: string;
   title_highlight: string;

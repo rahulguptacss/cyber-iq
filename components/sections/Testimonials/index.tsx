@@ -50,7 +50,7 @@ export default function Testimonials({ data }: { data: TestimonialsSectionData }
   const extendedItems = [...data.items, ...data.items, ...data.items];
 
   return (
-    <section id={data.id} className="relative py-12 sm:py-14 lg:py-16 bg-[#fcfdfd] overflow-hidden">
+    <section id={data.id} className={`relative py-12 sm:py-14 lg:py-16 ${data.bg_color || 'bg-[#eef5fc]'} overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Eyebrow, Heading & Subtitle */}

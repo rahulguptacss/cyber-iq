@@ -71,11 +71,11 @@ export default function Footer({ data }: { data: FooterData }) {
 
           {/* Column 1: Brand Info (32% width) - Increased Logo Size */}
           <div className="w-full lg:w-[32%] lg:pr-8 lg:border-r border-slate-700/60 flex flex-col justify-start">
-            <a href="#home" className="inline-block mb-3.5 focus:outline-none group">
+            <a href="#home" className="inline-block mb-3.5 focus:outline-none">
               <img
                 src={data.logo}
                 alt={data.logo_text}
-                className="h-16 sm:h-20 w-auto max-w-[290px] object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+                className="h-16 sm:h-20 w-auto max-w-[290px] object-contain"
               />
             </a>
             <p className="text-slate-300 text-sm sm:text-[14.5px] leading-relaxed max-w-xs">

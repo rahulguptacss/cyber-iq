@@ -21,7 +21,7 @@ export default function WhyChooseUs({ data }: { data: WhyChooseUsSectionData }) 
   const imageBack = data.image_back || '/img/why-choose-engineer.webp';
 
   return (
-    <section id={data.id} className="relative py-12 sm:py-14 lg:py-16 bg-white overflow-hidden">
+    <section id={data.id} className={`relative py-12 sm:py-14 lg:py-16 ${data.bg_color || 'bg-[#f8fafc]'} overflow-hidden`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
@@ -58,7 +58,7 @@ export default function WhyChooseUs({ data }: { data: WhyChooseUsSectionData }) 
             </p>
 
             {/* Feature Card */}
-            <div className="rounded-[24px] bg-[#f2f7fc] p-6 sm:p-7 border border-slate-200/70 shadow-[0_2px_12px_rgba(0,0,0,0.02)] flex flex-col sm:flex-row items-center gap-6 sm:gap-8 max-w-xl">
+            <div className="rounded-[24px] bg-white p-6 sm:p-7 border border-slate-200/90 shadow-[0_2px_14px_rgba(0,0,0,0.03)] flex flex-col sm:flex-row items-center gap-6 sm:gap-8 max-w-xl">
               
               {/* Circular Gauge: 95% Client Trust */}
               <div className="flex flex-col items-center justify-center shrink-0">

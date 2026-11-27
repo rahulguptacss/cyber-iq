@@ -4,5 +4,10 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+    max-width: 100%;
   }
 }

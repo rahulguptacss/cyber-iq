@@ -28,7 +28,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-800 antialiased selection:bg-[#00bcd4] selection:text-white">
       <Header data={common.Header} />
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-clip">
         {pages.home.components.map((block) => (
           <div key={block.key}>{sectionMap[block.component]}</div>
         ))}

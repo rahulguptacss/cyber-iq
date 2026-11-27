@@ -152,12 +152,12 @@ export default function Header({ data }: { data: HeaderData }) {
               e.preventDefault();
               scrollTo('#home');
             }}
-            className="flex items-center focus:outline-none py-1 group"
+            className="flex items-center focus:outline-none py-1"
           >
             <img
               src={data.logo}
               alt={data.logo_text}
-              className="h-11 sm:h-12 md:h-[50px] max-h-[52px] w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-11 sm:h-12 md:h-[50px] max-h-[52px] w-auto object-contain"
             />
           </a>
 
@@ -227,89 +227,78 @@ export default function Header({ data }: { data: HeaderData }) {
       </div>
 
       {/* Mobile Drawer Overlay & Backdrop with full drag / scroll support */}
-      <AnimatePresence>
-        {open && (
-          <>
-            {/* Backdrop: Tap or drag backdrop to close */}
-            <motion.div
-              key="mobile-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+      {open && (
+        <>
+          {/* Backdrop: Tap or drag backdrop to close */}
+          <div
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 top-[76px] z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden transition-opacity duration-200"
+            aria-hidden="true"
+          />
+
+          {/* Mobile Drawer: Fixed overlay, fully draggable / scrollable on touch */}
+          <div
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            className="fixed inset-x-0 top-[76px] z-50 bg-white border-t border-slate-100 shadow-2xl lg:hidden max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain transition-all duration-200"
+            style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}
+          >
+            {/* Drag Pill Handle: Swipe up or tap to dismiss */}
+            <div
               onClick={() => setOpen(false)}
-              className="fixed inset-0 top-[76px] z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"
-            />
-
-            {/* Mobile Drawer: Fixed overlay, fully draggable / scrollable on touch */}
-            <motion.div
-              key="mobile-drawer"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              className="fixed inset-x-0 top-[76px] z-50 bg-white border-t border-slate-100 shadow-2xl lg:hidden max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain"
-              style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}
+              className="flex items-center justify-center pt-2.5 pb-1 cursor-pointer select-none group"
+              title="Drag up or tap to close"
             >
-              {/* Drag Pill Handle */}
-              <div
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-center pt-2.5 pb-1 cursor-pointer select-none group"
-                title="Drag up or tap to close"
-              >
-                <span className="h-1.5 w-12 rounded-full bg-slate-300 group-hover:bg-[#00bcd4] transition-colors" />
-              </div>
+              <span className="h-1.5 w-12 rounded-full bg-slate-300 group-hover:bg-[#00bcd4] transition-colors" />
+            </div>
 
-              {/* Navigation Links */}
-              <div className="flex flex-col gap-2 px-6 pt-2 pb-6">
-                {data.links.map((link) => {
-                  const on = active === link.href;
-                  return (
-                    <a
-                      key={link.name}
-                      href={link.href}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        scrollTo(link.href);
-                      }}
-                      className={`relative rounded-xl px-4 py-2.5 text-base font-semibold transition-colors cursor-pointer select-none ${
-                        on
-                          ? 'bg-cyan-50 text-[#00bcd4]'
-                          : 'text-slate-800 hover:bg-slate-50 hover:text-[#00bcd4]'
-                      }`}
-                    >
-                      <span>{link.name}</span>
-                      {on && (
-                        <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#00bcd4]" />
-                      )}
-                    </a>
-                  );
-                })}
-
-                {/* Contact Us CTA Button in mobile drawer */}
-                <div className="pt-4 mt-2 border-t border-slate-100">
+            {/* Navigation Links */}
+            <div className="flex flex-col gap-2 px-6 pt-2 pb-6">
+              {data.links.map((link) => {
+                const on = active === link.href;
+                return (
                   <a
-                    href={data.button_href}
+                    key={link.name}
+                    href={link.href}
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollTo(data.button_href);
+                      scrollTo(link.href);
                     }}
-                    className="flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#00b4d8] to-[#04244c] py-3 text-center text-sm font-bold text-white shadow-md cursor-pointer hover:opacity-95 transition-opacity"
+                    className={`relative rounded-xl px-4 py-2.5 text-base font-semibold transition-colors cursor-pointer select-none ${
+                      on
+                        ? 'bg-cyan-50 text-[#00bcd4]'
+                        : 'text-slate-800 hover:bg-slate-50 hover:text-[#00bcd4]'
+                    }`}
                   >
-                    <span>{data.button_text}</span>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#04244c]">
-                      <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
-                    </span>
+                    <span>{link.name}</span>
+                    {on && (
+                      <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[#00bcd4]" />
+                    )}
                   </a>
-                </div>
+                );
+              })}
+
+              {/* Contact Us CTA Button in mobile drawer */}
+              <div className="pt-4 mt-2 border-t border-slate-100">
+                <a
+                  href={data.button_href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo(data.button_href);
+                  }}
+                  className="flex w-full items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#00b4d8] to-[#04244c] py-3 text-center text-sm font-bold text-white shadow-md cursor-pointer hover:opacity-95 transition-opacity"
+                >
+                  <span>{data.button_text}</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#04244c]">
+                    <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
+                  </span>
+                </a>
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+        </>
+      )}
     </header>
   );
 }

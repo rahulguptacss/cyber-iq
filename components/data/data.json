@@ -158,6 +158,7 @@
             },
             "about": {
               "id": "about",
+              "bg_color": "bg-[#f8fafc]",
               "eyebrow": "ABOUT OUR COMPANY",
               "title_start": "Your Reliable Partner for",
               "title_highlight": "Cyber Security",
@@ -179,6 +180,7 @@
             },
             "services": {
               "id": "services",
+              "bg_color": "bg-[#f0f6fb]",
               "eyebrow": "OUR SERVICES",
               "title_start": "Comprehensive Cybersecurity",
               "title_mid": "Services for",
@@ -230,6 +232,7 @@
             },
             "why_choose_us": {
               "id": "why-choose-us",
+              "bg_color": "bg-[#f8fafc]",
               "eyebrow": "Why Choose Us",
               "title_start": "Future-Ready Cybersecurity",
               "title_mid": "That Goes",
@@ -248,6 +251,7 @@
             },
             "testimonials": {
               "id": "testimonials",
+              "bg_color": "bg-[#eef5fc]",
               "eyebrow": "TESTIMONIALS",
               "title_start": "Hear It from Our Happy",
               "title_highlight": "Customers",
@@ -302,6 +306,7 @@
             },
             "faq": {
               "id": "faqs",
+              "bg_color": "bg-[#f8fafc]",
               "badge": "FAQS",
               "title_start": "Frequently Asked",
               "title_highlight": "Questions",
