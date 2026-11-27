@@ -1,0 +1,338 @@
+{
+  "common": {
+    "Header": {
+      "logo_text": "CYBERIQ",
+      "logo_subtext": "CYBER THREAT PROTECTION",
+      "logo": "/logo/logo.webp",
+      "links": [
+        {
+          "name": "Home",
+          "href": "#home"
+        },
+        {
+          "name": "About Us",
+          "href": "#about"
+        },
+        {
+          "name": "Our Services",
+          "href": "#services"
+        },
+        {
+          "name": "Why Choose Us",
+          "href": "#why-choose-us"
+        },
+        {
+          "name": "Testimonials",
+          "href": "#testimonials"
+        },
+        {
+          "name": "FAQs",
+          "href": "#faqs"
+        }
+      ],
+      "button_text": "Contact Us",
+      "button_href": "#faqs",
+      "phone": "+100000000000",
+      "phone_href": "tel:+100000000000"
+    },
+    "Footer": {
+      "logo_text": "CYBERIQ",
+      "logo_subtext": "CYBER SECURITY",
+      "logo": "/logo/logo-w.webp",
+      "bg_image": "/img/footer-bg.webp",
+      "description": "Reliable cybersecurity solutions to protect your business, data, and digital assets.",
+      "quick_links_title": "Quick Links",
+      "quick_links": [
+        {
+          "name": "Home",
+          "href": "#home"
+        },
+        {
+          "name": "About Us",
+          "href": "#about"
+        },
+        {
+          "name": "Services",
+          "href": "#services"
+        },
+        {
+          "name": "Why Choose Us",
+          "href": "#why-choose-us"
+        }
+      ],
+      "solutions_title": "Our Solutions",
+      "solutions_links": [
+        {
+          "name": "Testimonials",
+          "href": "#testimonials"
+        },
+        {
+          "name": "FAQs",
+          "href": "#faqs"
+        },
+        {
+          "name": "Contact Us",
+          "href": "#faqs"
+        }
+      ],
+      "contact_info_title": "Contact Info",
+      "location": "123 Education Lane, New York, NY 10001",
+      "phone": "+100000000000",
+      "email": "info@xyz.com",
+      "copyright": "Copyright © 2026. All rights reserved. Powered by Lestow",
+      "socials": [
+        {
+          "name": "Facebook",
+          "href": "https://facebook.com"
+        },
+        {
+          "name": "Twitter",
+          "href": "https://twitter.com"
+        },
+        {
+          "name": "LinkedIn",
+          "href": "https://linkedin.com"
+        },
+        {
+          "name": "Instagram",
+          "href": "https://instagram.com"
+        }
+      ]
+    },
+    "BackToTop": {
+      "aria_label": "Back to top"
+    }
+  },
+  "categories": {
+    "CyberSecurity": {
+      "templateComponents": {
+        "template-1": {
+          "pages": {
+            "home": {
+              "title": "Home",
+              "pageName": "Home",
+              "metadata": {
+                "title": "CyberIQ - Modern Strategies For Comprehensive Cyber Threat Protection",
+                "description": "We deliver advanced cybersecurity solutions designed to prevent threats, protect core business data and safeguard against vulnerabilities across all platforms."
+              },
+              "components": [
+                {
+                  "key": "HeroSection",
+                  "component": "Hero"
+                },
+                {
+                  "key": "AboutSection",
+                  "component": "About"
+                },
+                {
+                  "key": "ServicesSection",
+                  "component": "Services"
+                },
+                {
+                  "key": "WhyChooseUsSection",
+                  "component": "WhyChooseUs"
+                },
+                {
+                  "key": "TestimonialsSection",
+                  "component": "Testimonials"
+                },
+                {
+                  "key": "FaqSection",
+                  "component": "Faq"
+                }
+              ]
+            }
+          },
+          "sections": {
+            "hero": {
+              "id": "home",
+              "badge": "WELCOME TO CYBERIQ",
+              "title_part1": "Modern Strategies",
+              "title_part2": "For Comprehensive",
+              "title_highlight": "Cyber Threat",
+              "title_part3": "Protection",
+              "description": "We deliver advanced cybersecurity solutions designed to prevent threats, protect core business data and safeguard against vulnerabilities across all platforms.",
+              "button_text": "Contact Us",
+              "button_href": "#faqs",
+              "image": "/img/hero-cyber.webp"
+            },
+            "about": {
+              "id": "about",
+              "eyebrow": "ABOUT OUR COMPANY",
+              "title_start": "Your Reliable Partner for",
+              "title_highlight": "Cyber Security",
+              "title_end": "Solutions",
+              "description": "We are a dedicated cybersecurity company focused on protecting businesses from evolving digital threats. Our team of security experts delivers reliable, innovative, and scalable solutions to keep your data, systems, and operations secure.",
+              "rotating_text": "ABOUT US • ABOUT US • ABOUT US •",
+              "features": [
+                {
+                  "title": "Network Security",
+                  "icon": "shield"
+                },
+                {
+                  "title": "Threat Detection",
+                  "icon": "laptop"
+                }
+              ],
+              "image_team": "/img/about-team.webp",
+              "image_analyst": "/img/about-analyst.webp"
+            },
+            "services": {
+              "id": "services",
+              "eyebrow": "OUR SERVICES",
+              "title_start": "Comprehensive Cybersecurity",
+              "title_mid": "Services for",
+              "title_highlight": "Protection",
+              "items": [
+                {
+                  "id": "1",
+                  "title": "Threat Detection and Prevention",
+                  "description": "Real-time monitoring and proactive measures to identify and stop threats.",
+                  "icon": "radar",
+                  "is_featured": false
+                },
+                {
+                  "id": "2",
+                  "title": "Endpoint Security Solutions",
+                  "description": "Real-time monitoring and proactive measures to identify and stop threats.",
+                  "icon": "laptop-shield",
+                  "is_featured": true
+                },
+                {
+                  "id": "3",
+                  "title": "Network Defense and Firewalls",
+                  "description": "Real-time monitoring and proactive measures to identify and stop threats.",
+                  "icon": "network-firewall",
+                  "is_featured": false
+                },
+                {
+                  "id": "4",
+                  "title": "Data Encryption and Privacy",
+                  "description": "Real-time monitoring and proactive measures to identify and stop threats.",
+                  "icon": "database-lock",
+                  "is_featured": false
+                },
+                {
+                  "id": "5",
+                  "title": "Cloud Security and Compliance",
+                  "description": "Real-time monitoring and proactive measures to identify and stop threats.",
+                  "icon": "cloud-shield",
+                  "is_featured": false
+                },
+                {
+                  "id": "6",
+                  "title": "Incident Response and Management",
+                  "description": "Real-time monitoring and proactive measures to identify and stop threats.",
+                  "icon": "settings-alert",
+                  "is_featured": false
+                }
+              ]
+            },
+            "why_choose_us": {
+              "id": "why-choose-us",
+              "eyebrow": "Why Choose Us",
+              "title_start": "Future-Ready Cybersecurity",
+              "title_mid": "That Goes",
+              "title_highlight": "Beyond Defense",
+              "description": "We don't just stop attacks—we prepare your business to withstand them. By combining proactive defense, real-time intelligence, and long-term strategies.",
+              "metric_value": "95%",
+              "metric_label": "Client Trust",
+              "features": [
+                "Future-Ready Security",
+                "24/7 Expert Support",
+                "Advanced Data Protection"
+              ],
+              "image_front": "/img/why-choose-consultant.webp",
+              "image_back": "/img/why-choose-engineer.webp",
+              "image": "/img/why-choose-consultant.webp"
+            },
+            "testimonials": {
+              "id": "testimonials",
+              "eyebrow": "TESTIMONIALS",
+              "title_start": "Hear It from Our Happy",
+              "title_highlight": "Customers",
+              "subtitle": "See how our cybersecurity solutions have helped businesses stay secure, compliant, and resilient against evolving digital threats.",
+              "items": [
+                {
+                  "id": "1",
+                  "name": "Mark Davis",
+                  "date": "28 December 2024",
+                  "role": "Operations Director",
+                  "quote": "Thanks to their 24/7 monitoring, we sleep better knowing our systems are safe. They've prevented several potential breaches already.",
+                  "avatar": "/img/avatar-1.webp",
+                  "rating": 5
+                },
+                {
+                  "id": "2",
+                  "name": "Emily Carter",
+                  "date": "10 December 2024",
+                  "role": "IT Compliance Head",
+                  "quote": "Their penetration testing gave us a clear picture of our risks. The remediation plan was actionable and effective. Highly recommended.",
+                  "avatar": "/img/avatar-2.webp",
+                  "rating": 5
+                },
+                {
+                  "id": "3",
+                  "name": "James Wilson",
+                  "date": "4 December 2024",
+                  "role": "Chief Information Officer",
+                  "quote": "We achieved ISO 27001 compliance with their guidance. The team is knowledgeable, patient, and delivers excellent results every time.",
+                  "avatar": "/img/avatar-3.webp",
+                  "rating": 5
+                },
+                {
+                  "id": "4",
+                  "name": "Sarah Jenkins",
+                  "date": "18 November 2024",
+                  "role": "Chief Technology Officer",
+                  "quote": "Their incident response team acted within minutes when we faced an attempted ransomware breach. Truly lifesavers for our digital infrastructure.",
+                  "avatar": "/img/avatar-4.webp",
+                  "rating": 5
+                },
+                {
+                  "id": "5",
+                  "name": "David Chen",
+                  "date": "2 November 2024",
+                  "role": "VP of Engineering",
+                  "quote": "The cloud security audit was thorough and straightforward. They simplified complex compliance rules so our engineering team could implement them rapidly.",
+                  "avatar": "/img/avatar-5.webp",
+                  "rating": 5
+                }
+              ]
+            },
+            "faq": {
+              "id": "faqs",
+              "badge": "FAQS",
+              "title_start": "Frequently Asked",
+              "title_highlight": "Questions",
+              "description": "Find quick answers to common questions about our cybersecurity services, process, and support.",
+              "items": [
+                {
+                  "question": "What cybersecurity services do you offer?",
+                  "answer": "We offer a comprehensive range of cybersecurity services, including threat detection, network security, endpoint protection, data encryption, cloud security, and incident response.",
+                  "is_default_open": true
+                },
+                {
+                  "question": "How can your solutions protect my business?",
+                  "answer": "Our solutions combine automated 24/7 monitoring, AI threat modeling, and immediate breach isolation to keep your systems and sensitive company assets secure at all times."
+                },
+                {
+                  "question": "Do you provide 24/7 security support?",
+                  "answer": "Yes, our dedicated Security Operations Center (SOC) operates 24 hours a day, 365 days a year, with experienced analysts actively monitoring and stopping suspicious activity."
+                },
+                {
+                  "question": "Is your cybersecurity service suitable for small businesses?",
+                  "answer": "Absolutely. We customize modular defense packages specifically tailored to small and medium businesses, giving enterprise-grade protection at cost-effective rates."
+                },
+                {
+                  "question": "How do you handle a security incident?",
+                  "answer": "We follow strict NIST-compliant incident protocols: instant containment, digital forensics investigation, threat neutralisation, and comprehensive post-incident recovery."
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
