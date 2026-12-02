@@ -31,7 +31,7 @@
         }
       ],
       "button_text": "Contact Us",
-      "button_href": "#faqs",
+      "button_href": "#contact",
       "phone": "+100000000000",
       "phone_href": "tel:+100000000000"
     },
@@ -72,7 +72,7 @@
         },
         {
           "name": "Contact Us",
-          "href": "#faqs"
+          "href": "#contact"
         }
       ],
       "contact_info_title": "Contact Info",
@@ -139,6 +139,10 @@
                 {
                   "key": "FaqSection",
                   "component": "Faq"
+                },
+                {
+                  "key": "ContactSection",
+                  "component": "Contact"
                 }
               ]
             }
@@ -153,7 +157,7 @@
               "title_part3": "Protection",
               "description": "We deliver advanced cybersecurity solutions designed to prevent threats, protect core business data and safeguard against vulnerabilities across all platforms.",
               "button_text": "Contact Us",
-              "button_href": "#faqs",
+              "button_href": "#contact",
               "image": "/img/hero-cyber.webp"
             },
             "about": {
@@ -334,6 +338,61 @@
                   "answer": "We follow strict NIST-compliant incident protocols: instant containment, digital forensics investigation, threat neutralisation, and comprehensive post-incident recovery."
                 }
               ]
+            },
+            "contact": {
+              "id": "contact",
+              "bg_color": "bg-white",
+              "eyebrow": "CONTACT US",
+              "title_start": "Secure Your Digital",
+              "title_highlight": "Enterprise Today",
+              "subtitle": "Connect directly with our cybersecurity architects for rapid threat assessments, compliance audits, and 24/7 SOC onboarding.",
+              "form": {
+                "badge": "24/7 SECURITY DESK",
+                "sla_badge": "Response < 30 Mins",
+                "title": "Request a Security Consultation",
+                "subtitle": "Share your infrastructure needs and our security engineers will respond promptly.",
+                "name_placeholder": "Full Name",
+                "email_placeholder": "Work Email",
+                "phone_placeholder": "Phone Number",
+                "service_placeholder": "Select Security Service",
+                "message_placeholder": "Describe your security goals, environment size, or compliance requirements...",
+                "submit_button": "Send Message",
+                "success_title": "Security Inquiry Received",
+                "success_message": "Thank you! A CyberIQ senior security engineer will contact you within 30 minutes.",
+                "service_options": [
+                  "Threat Detection & Response",
+                  "Endpoint & Device Security",
+                  "Network Firewall Protection",
+                  "Data Encryption & Compliance",
+                  "Cloud Security Architecture",
+                  "Full SOC Security Audit"
+                ]
+              },
+              "info": {
+                "phone_title": "24/7 Security Hotline",
+                "phone": "+100000000000",
+                "phone_href": "tel:+100000000000",
+                "email_title": "Direct Security Desk",
+                "email": "info@xyz.com",
+                "email_href": "mailto:info@xyz.com",
+                "address_title": "Command Center",
+                "address": "123 Education Lane, New York, NY 10001",
+                "hours": "24/7 Active SOC Monitoring",
+                "badges": [
+                  {
+                    "label": "Incident SLA",
+                    "text": "< 15 Min Triage"
+                  },
+                  {
+                    "label": "Protection",
+                    "text": "24/7 SOC Active"
+                  },
+                  {
+                    "label": "Compliance",
+                    "text": "SOC2 & ISO Ready"
+                  }
+                ]
+              }
             }
           }
         }

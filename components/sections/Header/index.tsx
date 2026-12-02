@@ -1,7 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import type { HeaderData } from '../../types';
 
@@ -11,16 +10,19 @@ export default function Header({ data }: { data: HeaderData }) {
   const isClickScrolling = useRef(false);
   const touchStartY = useRef<number | null>(null);
 
-  const scrollTo = (href: string) => {
+  const scrollTo = useCallback((href: string, updateUrl = true) => {
     setActive(href);
     isClickScrolling.current = true;
     setOpen(false);
-    document.body.style.overflow = '';
 
     const id = href.replace('#', '');
     const headerOffset = 76;
 
-    if (id === 'home') {
+    if (updateUrl && typeof window !== 'undefined' && href.startsWith('#')) {
+      window.history.pushState(null, '', href);
+    }
+
+    if (id === 'home' || id === '') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       const el = document.getElementById(id);
@@ -29,7 +31,7 @@ export default function Header({ data }: { data: HeaderData }) {
         const offsetPosition =
           elementPosition + (window.pageYOffset || document.documentElement.scrollTop) - headerOffset;
         window.scrollTo({
-          top: offsetPosition,
+          top: Math.max(0, offsetPosition),
           behavior: 'smooth',
         });
       }
@@ -38,7 +40,24 @@ export default function Header({ data }: { data: HeaderData }) {
     window.setTimeout(() => {
       isClickScrolling.current = false;
     }, 900);
-  };
+  }, []);
+
+  // Support direct hash navigation & browser back/forward buttons
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash;
+      if (hash && hash !== '#') {
+        scrollTo(hash, false);
+      }
+    };
+
+    if (window.location.hash) {
+      window.setTimeout(syncHash, 100);
+    }
+
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [scrollTo]);
 
   // Close menu on screen resize to desktop or on Escape key
   useEffect(() => {
@@ -56,18 +75,7 @@ export default function Header({ data }: { data: HeaderData }) {
     };
   }, []);
 
-  // Lock body scroll when mobile drawer is open so dragging/swiping scrolls the menu smoothly
-  useEffect(() => {
-    if (open) {
-      const prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = prevOverflow;
-      };
-    }
-  }, [open]);
-
-  // Track active link on scroll
+  // Track active link on scroll (Note: do NOT toggle body.style.overflow on mobile open so scroll position never jumps to Home)
   useEffect(() => {
     const handleScroll = () => {
       if (isClickScrolling.current) return;
@@ -76,7 +84,12 @@ export default function Header({ data }: { data: HeaderData }) {
       const windowHeight = window.innerHeight;
       const docHeight = document.documentElement.scrollHeight;
 
-      // If scrolled near the bottom, activate the last link (FAQs)
+      const contactSection = document.getElementById('contact');
+      if (contactSection && contactSection.getBoundingClientRect().top <= 180) {
+        setActive('#contact');
+        return;
+      }
+
       if (scrollY + windowHeight >= docHeight - 80) {
         const lastLink = data.links[data.links.length - 1];
         if (lastLink) {
@@ -85,13 +98,11 @@ export default function Header({ data }: { data: HeaderData }) {
         }
       }
 
-      // If near the top, activate the first link (Home)
       if (scrollY < 120) {
         setActive(data.links[0]?.href ?? '#home');
         return;
       }
 
-      // Determine active section based on scroll offset
       const headerOffset = 160;
       let currentActive = data.links[0]?.href ?? '#home';
 
@@ -129,7 +140,6 @@ export default function Header({ data }: { data: HeaderData }) {
     const currentY = e.touches[0].clientY;
     const diff = currentY - touchStartY.current;
 
-    // If dragged upward by more than 50px when at the top of the menu, close it
     if (e.currentTarget.scrollTop <= 0 && diff < -50) {
       setOpen(false);
       touchStartY.current = null;
@@ -143,7 +153,6 @@ export default function Header({ data }: { data: HeaderData }) {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-[0_2px_14px_rgba(0,0,0,0.04)] border-b border-slate-100">
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        
         {/* Left: Logo & Vertical Divider Line */}
         <div className="flex items-center">
           <a
@@ -161,12 +170,11 @@ export default function Header({ data }: { data: HeaderData }) {
             />
           </a>
 
-          {/* Vertical Divider Line next to Logo */}
           <span className="hidden lg:block h-7 w-[1.5px] bg-slate-300/80 ml-5 mr-3" />
         </div>
 
-        {/* Center: Desktop Nav Links with Hover Underline & Active Scroll Highlight */}
-        <nav className="hidden items-center gap-6 xl:gap-8 lg:flex">
+        {/* Center: Desktop Nav Links */}
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex">
           {data.links.map((link) => {
             const on = active === link.href;
             return (
@@ -177,13 +185,11 @@ export default function Header({ data }: { data: HeaderData }) {
                   e.preventDefault();
                   scrollTo(link.href);
                 }}
-                className={`group relative py-2 text-[15px] font-semibold tracking-normal transition-colors duration-200 ${
+                className={`group relative py-2 text-[14px] xl:text-[15px] font-semibold tracking-normal transition-colors duration-200 whitespace-nowrap shrink-0 ${
                   on ? 'text-[#00bcd4]' : 'text-slate-800 hover:text-[#00bcd4]'
                 }`}
               >
                 <span>{link.name}</span>
-
-                {/* Underline bar */}
                 <span
                   className={`absolute bottom-0 left-0 h-[2.5px] rounded-full bg-[#00bcd4] transition-all duration-200 ease-out ${
                     on
@@ -196,15 +202,15 @@ export default function Header({ data }: { data: HeaderData }) {
           })}
         </nav>
 
-        {/* Right: Pill Button with Cyan-to-Navy Gradient & Arrow Icon Circle */}
-        <div className="hidden lg:flex items-center">
+        {/* Right: Contact Us Pill Button */}
+        <div className="hidden lg:flex items-center shrink-0">
           <a
             href={data.button_href}
             onClick={(e) => {
               e.preventDefault();
               scrollTo(data.button_href);
             }}
-            className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#00b4d8] via-[#0284c7] to-[#04244c] pl-5 pr-2 py-2 text-sm font-bold text-white shadow-md shadow-cyan-500/20 hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-200 hover:opacity-95"
+            className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#00b4d8] via-[#0284c7] to-[#04244c] pl-5 pr-2 py-2 text-sm font-bold text-white shadow-md shadow-cyan-500/20 hover:shadow-lg hover:shadow-cyan-500/30 transition-all duration-200 hover:opacity-95 whitespace-nowrap"
           >
             <span className="tracking-tight">{data.button_text}</span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#04244c] shadow-sm transition-transform duration-200 group-hover:translate-x-0.5">
@@ -217,8 +223,12 @@ export default function Header({ data }: { data: HeaderData }) {
         <div className="flex lg:hidden items-center">
           <button
             type="button"
-            onClick={() => setOpen(!open)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setOpen((prev) => !prev);
+            }}
             aria-label="Toggle navigation menu"
+            aria-expanded={open}
             className="p-2 text-slate-800 hover:text-[#00bcd4] focus:outline-none cursor-pointer"
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -226,17 +236,15 @@ export default function Header({ data }: { data: HeaderData }) {
         </div>
       </div>
 
-      {/* Mobile Drawer Overlay & Backdrop with full drag / scroll support */}
+      {/* Mobile Drawer Overlay & Backdrop */}
       {open && (
         <>
-          {/* Backdrop: Tap or drag backdrop to close */}
           <div
             onClick={() => setOpen(false)}
             className="fixed inset-0 top-[76px] z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden transition-opacity duration-200"
             aria-hidden="true"
           />
 
-          {/* Mobile Drawer: Fixed overlay, fully draggable / scrollable on touch */}
           <div
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
@@ -244,7 +252,6 @@ export default function Header({ data }: { data: HeaderData }) {
             className="fixed inset-x-0 top-[76px] z-50 bg-white border-t border-slate-100 shadow-2xl lg:hidden max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain transition-all duration-200"
             style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}
           >
-            {/* Drag Pill Handle: Swipe up or tap to dismiss */}
             <div
               onClick={() => setOpen(false)}
               className="flex items-center justify-center pt-2.5 pb-1 cursor-pointer select-none group"
@@ -253,7 +260,6 @@ export default function Header({ data }: { data: HeaderData }) {
               <span className="h-1.5 w-12 rounded-full bg-slate-300 group-hover:bg-[#00bcd4] transition-colors" />
             </div>
 
-            {/* Navigation Links */}
             <div className="flex flex-col gap-2 px-6 pt-2 pb-6">
               {data.links.map((link) => {
                 const on = active === link.href;

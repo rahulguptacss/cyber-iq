@@ -137,21 +137,21 @@ export default function WhyChooseUs({ data }: { data: WhyChooseUsSectionData }) 
             className="lg:col-span-5 relative"
           >
             {/* Center-Top Cyan Dot Matrix Grid (6 cols × 6 rows = 36 dots) */}
-            <div className="absolute -top-10 -left-6 sm:-left-10 z-0 grid grid-cols-6 gap-2.5 pointer-events-none">
+            <div className="absolute -top-6 left-1 sm:-left-6 z-0 grid grid-cols-6 gap-2.5 pointer-events-none">
               {Array.from({ length: 36 }).map((_, i) => (
                 <span key={i} className="h-1.5 w-1.5 rounded-full bg-[#00a2ea]/80" />
               ))}
             </div>
 
-            {/* Dual Images Container */}
-            <div className="relative flex items-center justify-center sm:justify-end pt-6 pb-6">
+            {/* Dual Images Container - Padded so outer cyan curved corners never clip on mobile */}
+            <div className="relative flex items-center justify-center sm:justify-end px-4 sm:px-5 pt-7 pb-7">
               
               {/* Back Image (Image 2: Engineer in Server Room) */}
-              <div className="relative group ml-auto -mr-2 sm:mr-0 z-0">
+              <div className="relative group ml-auto z-0">
                 {/* Top-Right Cyan L-Bracket */}
-                <div className="absolute -top-3.5 -right-3.5 w-24 h-24 rounded-tr-[36px] border-t-[5px] border-r-[5px] border-[#00a2ea] pointer-events-none z-10" />
+                <div className="absolute -top-3 -right-3 w-20 h-20 sm:w-24 sm:h-24 rounded-tr-[32px] sm:rounded-tr-[36px] border-t-[4px] border-r-[4px] sm:border-t-[5px] sm:border-r-[5px] border-[#00a2ea] pointer-events-none z-10" />
 
-                <div className="w-[200px] sm:w-[245px] lg:w-[260px] h-[280px] sm:h-[340px] lg:h-[360px] rounded-[26px] overflow-hidden shadow-xl border-2 border-white bg-slate-900 transition-transform duration-300 group-hover:scale-[1.01]">
+                <div className="w-[185px] sm:w-[240px] lg:w-[255px] h-[260px] sm:h-[340px] lg:h-[360px] rounded-[24px] sm:rounded-[26px] overflow-hidden shadow-xl border-2 border-white bg-slate-900 transition-transform duration-300 group-hover:scale-[1.01]">
                   <img
                     src={imageBack}
                     alt="Cybersecurity Engineer"
@@ -161,11 +161,11 @@ export default function WhyChooseUs({ data }: { data: WhyChooseUsSectionData }) 
               </div>
 
               {/* Front Image (Image 1: Consultant with Shield Hologram) */}
-              <div className="absolute left-0 sm:left-4 lg:-left-2 bottom-0 z-10 group">
+              <div className="absolute left-4 sm:left-5 lg:left-2 bottom-3 sm:bottom-2 z-10 group">
                 {/* Bottom-Left Cyan L-Bracket */}
-                <div className="absolute -bottom-3.5 -left-3.5 w-24 h-24 rounded-bl-[36px] border-b-[5px] border-l-[5px] border-[#00a2ea] pointer-events-none z-20" />
+                <div className="absolute -bottom-3 -left-3 w-20 h-20 sm:w-24 sm:h-24 rounded-bl-[32px] sm:rounded-bl-[36px] border-b-[4px] border-l-[4px] border-[#00a2ea] pointer-events-none z-20" />
 
-                <div className="w-[200px] sm:w-[245px] lg:w-[260px] h-[280px] sm:h-[340px] lg:h-[360px] rounded-[26px] overflow-hidden shadow-2xl border-2 border-white bg-slate-900 transition-transform duration-300 group-hover:scale-[1.02]">
+                <div className="w-[185px] sm:w-[240px] lg:w-[255px] h-[260px] sm:h-[340px] lg:h-[360px] rounded-[24px] sm:rounded-[26px] overflow-hidden shadow-2xl border-2 border-white bg-slate-900 transition-transform duration-300 group-hover:scale-[1.02]">
                   <img
                     src={imageFront}
                     alt="Cybersecurity Consultant"

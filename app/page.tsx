@@ -6,6 +6,7 @@ import Services from '../components/sections/Services';
 import WhyChooseUs from '../components/sections/WhyChooseUs';
 import Testimonials from '../components/sections/Testimonials';
 import Faq from '../components/sections/Faq';
+import Contact from '../components/sections/Contact';
 import Footer from '../components/sections/Footer';
 import BackToTop from '../components/ui/BackToTop';
 import { common, pages, sections } from '../components/types';
@@ -17,6 +18,7 @@ const sectionMap: Record<string, ReactNode> = {
   WhyChooseUs: <WhyChooseUs data={sections.why_choose_us} />,
   Testimonials: <Testimonials data={sections.testimonials} />,
   Faq: <Faq data={sections.faq} />,
+  Contact: <Contact data={sections.contact} />,
 };
 
 export const metadata = {

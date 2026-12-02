@@ -19,7 +19,7 @@ export default function About({ data }: { data: AboutSectionData }) {
             transition={{ duration: 0.65, ease: 'easeOut' }}
             className="lg:col-span-6 relative"
           >
-            <div className="relative mx-auto max-w-[480px] lg:max-w-none pt-3 pb-4 pl-6 sm:pl-10">
+            <div className="relative mx-auto max-w-[480px] lg:max-w-none pt-3 pb-4 px-3 sm:px-0 sm:pl-10">
               
               {/* Rotating Circular "ABOUT US" Badge */}
               <div className="absolute top-0 left-0 sm:left-4 z-30">

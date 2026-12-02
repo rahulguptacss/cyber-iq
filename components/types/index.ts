@@ -140,6 +140,51 @@ export interface FaqSectionData {
   items: FaqItem[];
 }
 
+export interface ContactForm {
+  badge: string;
+  sla_badge: string;
+  title: string;
+  subtitle: string;
+  name_placeholder: string;
+  email_placeholder: string;
+  phone_placeholder: string;
+  service_placeholder: string;
+  message_placeholder: string;
+  submit_button: string;
+  success_title: string;
+  success_message: string;
+  service_options: string[];
+}
+
+export interface ContactInfoBadge {
+  label: string;
+  text: string;
+}
+
+export interface ContactInfo {
+  phone_title: string;
+  phone: string;
+  phone_href: string;
+  email_title: string;
+  email: string;
+  email_href: string;
+  address_title: string;
+  address: string;
+  hours: string;
+  badges: ContactInfoBadge[];
+}
+
+export interface ContactSectionData {
+  id: string;
+  bg_color?: string;
+  eyebrow: string;
+  title_start: string;
+  title_highlight: string;
+  subtitle: string;
+  form: ContactForm;
+  info: ContactInfo;
+}
+
 export const siteJson = data;
 export const common = data.common;
 export const template = data.categories.CyberSecurity.templateComponents['template-1'];
